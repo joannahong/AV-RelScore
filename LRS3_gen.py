@@ -52,9 +52,9 @@ if __name__ == '__main__':
                         required=False, help='directory of the original lrs2 audio dataset')
     parser.add_argument('-o', '--LRS3_save_loc', type=str, default='./datasets/LRS3-BBC/test3',
                         help='directory to save audio corruption files')
-    parser.add_argument('--occlusion', action='store_true', default='./occlusion_patch/object_image_sr',
+    parser.add_argument('--occlusion', type=str, default='./occlusion_patch/object_image_sr',
                         help='location of occlusion patch')
-    parser.add_argument('--occlusion_mask', action='store_true', default='./occlusion_patch/object_mask_x4',
+    parser.add_argument('--occlusion_mask', type=str, default='./occlusion_patch/object_mask_x4',
                         help='location of occlusion patch mask')
 
     args = parser.parse_args()

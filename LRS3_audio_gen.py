@@ -34,8 +34,8 @@ if __name__ == '__main__':
                         required=False, help='directory of the original lrs2 audio dataset')
     parser.add_argument('-o', '--LRS3_save_loc', type=str, default='./datasets/LRS3-TED_audio/test_noise',
                         help='directory to save audio corruption files')
-    parser.add_argument('--babble_noise', action='store_true', default='./noise/babble.wav',
-                        help='load model weights only, ignore specified layers')
+    parser.add_argument('--babble_noise', type=str, default='./noise/babble.wav',
+                        help='location of babble noise')
 
     args = parser.parse_args()
     audio_gen(args)
