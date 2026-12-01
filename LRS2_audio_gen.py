@@ -35,7 +35,7 @@ if __name__ == '__main__':
                         required=False, help='directory of the original lrs2 audio dataset')
     parser.add_argument('-o', '--LRS2_save_loc', type=str, default='/mnt/hard/datasets/LRS2-BBC_audio/main_noise',
                         help='directory to save audio corruption files')
-    parser.add_argument('--babble_noise', action='store_true', default='./noise/babble.wav',
+    parser.add_argument('--babble_noise', type=str, default='./noise/babble.wav',
                         help='location of babble noise')
 
     args = parser.parse_args()
