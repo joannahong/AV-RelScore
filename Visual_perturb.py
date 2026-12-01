@@ -103,7 +103,7 @@ def occlude_sequence(d, d_mask, img_seq, landmarks, freq=1, bgr=False, data='LRS
 
         for i in range(occ_len):
             fr = img_seq[i+start_fr]
-            x, y = landmarks[i,start_pt_idx]
+            x, y = landmarks[i + start_fr, start_pt_idx]
             alpha_mask = np.expand_dims(occluder_mask, axis=2)
             alpha_mask = np.repeat(alpha_mask, 3, axis=2) / 255.0
             fr = overlay_image_alpha(fr, occluder_img, int(x-offset_x), int(y-offset_y), alpha_mask)
@@ -127,7 +127,7 @@ def occlude_sequence(d, d_mask, img_seq, landmarks, freq=1, bgr=False, data='LRS
 
             for i in range(occ_len):
                 fr = img_seq[i + start_fr]
-                x, y = landmarks[i, start_pt_idx]
+                x, y = landmarks[i + start_fr, start_pt_idx]
                 alpha_mask = np.expand_dims(occluder_mask, axis=2)
                 alpha_mask = np.repeat(alpha_mask, 3, axis=2) / 255.0
                 fr = overlay_image_alpha(fr, occluder_img, int(x-offset_x), int(y-offset_y), alpha_mask)
